@@ -3,11 +3,11 @@ import { hotel } from "@/lib/hotel";
 import { Icon } from "./icons";
 
 /** Pearl-dot monogram and serif wordmark ("Logo / The Pearls"). */
-export function Logo({ size = 30 }: { size?: number }) {
+export function Logo({ size = 30, light = false }: { size?: number; light?: boolean }) {
   return (
     <span className="brand" style={{ fontSize: size }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
-      <img src="/logo.svg" alt="" width={size} height={size} />
+      <img src={light ? "/logo-light.svg" : "/logo.svg"} alt="" width={size} height={size} />
       <span>
         <em>The</em> Pearls
       </span>
@@ -15,18 +15,30 @@ export function Logo({ size = 30 }: { size?: number }) {
   );
 }
 
-/** Header of the marketing pages. */
+/**
+ * Header of the home page, transparent over the hero photo: menu left, logo
+ * centred, language and "Reserve" right. Dining, Spa and The Lake have no pages
+ * in this demo, so they are not links.
+ */
 export function SiteHeader() {
   return (
-    <header className="site">
-      <div className="site-inner">
-        <Link href="/" aria-label="The Pearls, home">
-          <Logo />
-        </Link>
-        <nav aria-label="Main">
-          <Link href="/#rooms">Rooms &amp; Suites</Link>
-          <Link href="/reception">Reception</Link>
-        </nav>
+    <header className="site overlay">
+      <nav aria-label="Main" className="site-menu">
+        <Link href="/#rooms">Rooms &amp; Suites</Link>
+        <span>Dining</span>
+        <span>Spa</span>
+        <span>The Lake</span>
+      </nav>
+      <Link href="/" aria-label="The Pearls, home" className="site-logo">
+        <Logo light />
+      </Link>
+      <div className="site-actions">
+        <span className="lang" aria-label="Language: English">
+          EN
+        </span>
+        <a href="#stay-bar" className="reserve">
+          Reserve
+        </a>
       </div>
     </header>
   );
@@ -102,9 +114,10 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <p>© 2027 The Pearls Hotel S.r.l. · Demo hotel: no real bookings or payments.</p>
-        <p className="seal">
+        {/* The way to the reception tablet of the demo. */}
+        <Link href="/reception" className="seal">
           <Icon name="seal" size={16} /> Check in with your EU Digital Identity Wallet
-        </p>
+        </Link>
       </div>
     </footer>
   );

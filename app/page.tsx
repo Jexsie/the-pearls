@@ -1,7 +1,7 @@
-import { addDays, formatEuro, hotel, hotelToday, rooms } from "@/lib/hotel";
+import { formatEuro, hotel, hotelToday, rooms } from "@/lib/hotel";
 import { SiteFooter, SiteHeader } from "./chrome";
-import { Icon } from "./icons";
 import { startBooking } from "./actions";
+import StayBar from "./stay-bar";
 
 const errors: Record<string, string> = {
   room: "Please choose a room.",
@@ -28,47 +28,13 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <img src="/photos/hero-terrace.jpg" alt="A stone terrace over the lake at golden hour" />
           <div className="hero-inner">
             <div className="hero-text">
-              <p className="eyebrow">{hotel.place}</p>
-              <h1 id="hero-title">{hotel.name}</h1>
-              <p className="tagline">{hotel.tagline}</p>
+              <p className="eyebrow">Tremezzina · Lake Como · Since 1912</p>
+              <h1 id="hero-title">
+                A quieter way <br />
+                to arrive.
+              </h1>
             </div>
-
-            <div className="stay-bar" role="group" aria-label="Your stay">
-              <label className="field">
-                <span>
-                  <Icon name="calendar" size={14} /> Arrival
-                </span>
-                <input form="stay" type="date" name="checkIn" defaultValue={today} min={today} required />
-              </label>
-              <label className="field">
-                <span>
-                  <Icon name="calendar" size={14} /> Departure
-                </span>
-                <input
-                  form="stay"
-                  type="date"
-                  name="checkOut"
-                  defaultValue={addDays(today, 2)}
-                  min={addDays(today, 1)}
-                  required
-                />
-              </label>
-              <label className="field">
-                <span>
-                  <Icon name="guests" size={14} /> Guests
-                </span>
-                <select form="stay" name="guests" defaultValue="2">
-                  {[1, 2, 3, 4].map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === 1 ? "adult" : "adults"}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <a href="#rooms" className="cta">
-                Choose a room <Icon name="arrow" size={18} />
-              </a>
-            </div>
+            <StayBar today={today} />
             {typeof error === "string" && errors[error] && (
               <p className="alert" role="alert">
                 {errors[error]}
